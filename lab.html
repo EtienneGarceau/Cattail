@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Cattail · One receipt, two reversals</title>
+<style>
+:root{--paper:#f6f6ed;--ink:#162e30;--a:#125852;--b:#994200;--faint:#c2ccc2}
+*{box-sizing:border-box}
+body{margin:auto;background:var(--paper);color:var(--ink);font:16px/1.44 Arial,Helvetica,sans-serif;max-width:1000px;padding:26px clamp(16px,4vw,52px) 42px;font-variant-numeric:tabular-nums}
+header,main,section,.rail,.choose,.steps{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding-bottom:12px;border-bottom:2px solid;flex-wrap:wrap}
+header,.tag,summary{font-size:12px;letter-spacing:.11em;font-weight:740;text-transform:uppercase}
+header strong{display:flex;align-items:center;gap:9px}
+i{display:inline-block;width:20px;height:20px;background:linear-gradient(90deg,var(--a) 0 27%,transparent 27% 35%,var(--b) 35% 65%,transparent 65% 73%,var(--a) 73%);transform:skew(-14deg)}
+h1{font:normal clamp(36px,5.7vw,66px)/1.03 Georgia,serif;letter-spacing:-.045em;margin:26px 0 14px;text-wrap:balance}
+p{margin:0 0 15px;max-width:43rem}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;background:var(--ink);color:#fff;padding:24px;gap:24px;margin:22px 0 12px;border-radius:14px}
+main .tag{color:#bfdbcb;display:block;margin:0 0 9px}
+main p{overflow-wrap:anywhere;font-size:14px;margin:7px 0 0}
+button,input{font:inherit;color:inherit;border:1px solid var(--faint);background:transparent;border-radius:7px;min-height:44px;font-variant-numeric:tabular-nums}
+button{font-weight:640;cursor:pointer;padding:8px 13px;transition:background .15s}
+button:hover{background:#e2ebe1}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #4192d8;outline-offset:3px}
+.steps{justify-content:flex-start;gap:6px}
+.steps input{font-family:Arial,sans-serif;padding:4px 2px 2px;height:46px;line-height:normal;width:5.25em;min-width:0;max-width:100%;font-size:clamp(24px,3.1vw,34px);font-weight:630;background:var(--paper);color:var(--ink);text-align:center}
+.steps button{font-size:21px;width:44px;flex-shrink:0;padding:0}
+.steps button:hover{background:#356262}
+#leader{display:block;overflow-wrap:anywhere;font:normal 31px/1.2 Georgia,serif;color:#ffe7a7}
+#why{min-height:2.9em}
+.choose{justify-content:flex-start;flex-wrap:wrap;gap:6px;margin:10px 0 18px}
+.choose button{font-size:14px}
+.choose [aria-pressed=true]{background:var(--a);color:white}
+.rail{align-items:stretch;gap:4px;position:relative}
+.rail button{flex:1;min-width:0;padding:10px 5px;text-align:center;font-size:13px;background:#e6eadf;border:2px solid transparent;color:var(--a)}
+.rail button:nth-child(2){background:#fae0bb;color:var(--b)}
+.rail button[aria-current=true]{border-color:currentColor;box-shadow:inset 0 -4px currentColor}
+.rail b{font-size:16px;display:block}
+#cache{background:#ecede2;display:flex;gap:14px;padding:13px 16px;border-left:4px solid var(--a);justify-content:space-between;align-items:center}
+#cache button{font-size:13px;flex-shrink:0}
+#cache p{margin:0;font-size:14px}
+#cache[data-stale=true]{background:#ffe8c8;border-color:var(--b)}
+#cache strong{display:block;margin-bottom:4px}
+@media(max-width:520px){#cache{align-items:start;flex-direction:column;gap:6px}#cache button{min-height:38px}}
+h2{font:bold 18px/1.2 Arial,Helvetica,sans-serif;margin:24px 0 10px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 6px;border-bottom:1px solid var(--faint);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:13px;font-weight:650}
+tbody th{font-weight:550}
+tr.current{background:#dceadf}
+tr.current th{font-weight:800}
+tr.current th:before{content:'→ '}
+td.lead{color:var(--a);font-weight:850;text-decoration:underline;text-underline-offset:3px}
+small{display:block;font-size:13px;color:#435d5b;margin-top:7px}
+details{margin-top:22px;border-block:1px solid var(--faint);padding:15px 0}
+summary{cursor:pointer}
+details p{margin-top:12px}
+code{overflow-wrap:anywhere;font-size:13px}
+footer{margin:20px 0;font-size:13px;color:#435d5b}
+@media(max-width:660px){main{grid-template-columns:minmax(0,1fr);gap:14px;padding:17px;margin-top:16px}body{font-size:15px;padding-top:14px}header{font-size:10px}.rail b{font-size:14px}.rail button{font-size:12px}td,th{padding:9px 3px;font-size:13px}.choose button{font-size:13px;padding:6px 10px}h1{margin-top:19px}#why{min-height:0}}
+</style>
+<header><strong><i></i> Cattail / CT08</strong><span>Synthetic bid lab &nbsp;·&nbsp; Rev 2</span></header>
+<h1>One receipt, two reversals</h1>
+<p>A playground needs shade before it can add seating. Tap <b>+</b> once to make shade affordable. The same verified records support both answers. Only the funding cap changed.</p>
+<main>
+<div>
+<label for="cap" class="tag">Funding cap in whole cents</label>
+<div class="steps"><button id="less" aria-label="Subtract one cent">−</button><input id="cap" value="1094999" inputmode="numeric" autocomplete="off" spellcheck="false"><button id="more" aria-label="Add one cent">+</button></div>
+<p id="next"></p>
+</div>
+<div role="status" aria-live="polite" aria-atomic="true"><span class="tag">Price leader at this cap</span><strong id="leader"></strong><p id="why"></p></div>
+</main>
+<div class="choose" aria-label="Examples">
+<button data-cap="999999">Below base</button><button data-cap="1010300">Skip shade?</button><button data-cap="1094999">Before shade</button><button data-cap="1095100">Before seating</button><button data-cap="1095300">Both fit</button>
+</div>
+<div id="cache">
+<div aria-live="polite"><strong id="flag"></strong><p id="compare"></p></div>
+<button id="save">Keep this answer</button>
+</div>
+<h2>Birch leads for just 101 caps</h2>
+<div class="rail">
+<button data-cap="1000000"><b>Alder</b>Base</button>
+<button data-cap="1095000"><b>Birch</b>With shade</button>
+<button data-cap="1095101"><b>Alder</b>With both</button>
+</div>
+<small id="range"></small>
+<h2>Compare both offers at the same scope</h2>
+<p>Use the largest ordered package that fits at least one offer. Shade must come before seating. A bid exactly at the cap fits.</p>
+<table aria-label="Cumulative offer totals in cents"><thead><tr><th>Package</th><th>Alder</th><th>Birch</th></tr></thead><tbody id="offers"></tbody></table>
+<small id="other"></small>
+<details><summary>Trace the answer</summary>
+<p>The two source cards supply the ordered rule and the component prices. A Knolo receipt records the search. The host supplies the cap separately. Reusing a cached answer without checking that cap can name the wrong bidder.</p>
+<p id="audit"></p>
+<p>Offline illustration using archived outputs. To verify locally, run <code>npm ci --ignore-scripts</code> and <code>npm test</code> from the repository. The tests replay the searches and compare the ranking with an independent enumeration.</p>
+<code id="digest"></code>
+</details>
+<footer>Fictional prices in cents. Price ranking only. All mandatory checks still apply.</footer>
+<script>
+'use strict';
+const { atlas, source, receipt } = {"atlas":{"project":"CT08","revision":2,"bands":[{"from":0,"scope":[],"low":null,"leaders":[],"other":null,"to":999999},{"from":1000000,"scope":["base"],"low":1000000,"leaders":["Alder"],"other":1010000,"to":1094999},{"from":1095000,"scope":["base","shade"],"low":1095000,"leaders":["Birch"],"other":1095001,"to":1095100},{"from":1095101,"scope":["base","shade","seating"],"low":1095101,"leaders":["Alder"],"other":1095300,"to":null}]},"source":{"project":"CT08","revision":2,"unit":"cent","columns":["base","shade","seating"],"rows":[["Alder",1000000,95001,100],["Birch",1010000,85000,300]]},"receipt":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_f706fb3ddf6445da829e9e8f","byteSha256":"2b675357eb23a8374eff09b5a0a24bbb2d8d1bd72f6ae1c4c828fc707c784198","stateRoot":"sha256-c62a5e49740dfaa9486821a904121c011c662900b32ba90ef187cdf0b59ffb8b","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"}};
+const el = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('en-US');
+const names = ['No scope','Base','Base + shade','Base + shade + seating'];
+const prices = source.rows.map(([, ...adds])=>adds.map((_,i)=>adds.slice(0,i+1).reduce((a,b)=>a+b,0)));
+const rows = source.columns.map((_,i)=>{
+ const tr=el('offers').insertRow();
+ const th=document.createElement('th');th.scope='row';th.textContent=names[i+1];tr.append(th);
+ for(const amount of prices)tr.insertCell().textContent=fmt(amount[i]);
+ return tr;
+});
+el('digest').textContent='Full search   '+receipt.receiptId+' • Image SHA-256   '+receipt.byteSha256;
+function setCap(v){ el('cap').value=String(v);render() }
+let savedCap=1094999;
+const bandAt=amount=>atlas.bands.slice().reverse().find(d=>d.from<=amount);
+function showCache(n, current){
+ const old=bandAt(savedCap);
+ const changed=n!==savedCap;
+ el('save').disabled=!current||!changed;
+ el('cache').dataset.stale=String(changed&&!!current);
+ el('flag').textContent='Saved at '+fmt(savedCap)+'¢ · '+(old.leaders[0]||'No affordable offer');
+ let reason='Change the cap to test the saved answer against the same search receipt.';
+ if(!current)reason='Enter a valid cap to compare.';
+ else if(changed){
+  if(old!==current){
+   if(!old.leaders.length)reason='A bid now fits. The saved answer says neither bid fits.';
+   else if(!current.leaders.length)reason='Neither bid fits now. The saved answer still names a leader.';
+   else if(old.leaders[0]===current.leaders[0])reason=old.leaders[0]+' still leads, but the saved scope and price are wrong.';
+   else reason='The scope changed. The saved answer gives the wrong price leader.';
+  }
+  else if(old.other!==null && (old.other<=savedCap)!==(current.other<=n))
+   reason='Same leader, different result. The saved answer is wrong about whether both offers fit.';
+  else reason='Same ranking and affordability. The cap in the saved answer still needs updating.';
+ }
+ el('compare').textContent=reason;
+}
+function render(){
+ const s=el('cap').value, n=Number(s);
+ const valid=/^[0-9]+$/.test(s)&&Number.isSafeInteger(n);
+ el('cap').setAttribute('aria-invalid',String(!valid));
+ el('cap').style.fontSize=s.length>10?'15px':s.length>8?'20px':'';
+ el('cap').style.width=s.length>10?'10.5em':s.length>8?'6.8em':'';
+ el('less').disabled=!valid||n===0;el('more').disabled=!valid||n>=Number.MAX_SAFE_INTEGER;
+ const b=valid?bandAt(n):null;
+ showCache(n,b);
+ const depth=b?.scope.length||0;
+ for(const k of document.querySelectorAll('.choose button'))k.setAttribute('aria-pressed',String(valid&&Number(k.dataset.cap)===n));
+ for (const [i,k] of Array.from(document.querySelectorAll('.rail button')).entries())k.setAttribute('aria-current',String(i+1===depth));
+ rows.forEach((tr,i)=>{
+   tr.classList.toggle('current',depth===i+1);
+   source.rows.forEach(([name],j)=>tr.cells[j+1].classList.toggle('lead',depth===i+1&&b.leaders.includes(name)));
+ });
+ if(!valid){
+   el('leader').textContent='Check the cap';el('why').textContent='Enter whole cents from 0 to 9,007,199,254,740,991 without punctuation.';
+   for (const id of ['next','range','other','audit'])el(id).textContent='';
+   return;
+ }
+ el('leader').textContent=depth?b.leaders[0]+' · '+fmt(b.low)+'¢':'Neither bid fits';
+ el('why').textContent=depth?names[depth]+(n===b.low?' fits exactly. ':' comes in '+fmt(n-b.low)+'¢ under the cap. ')+(depth===1&&n>=1000100&&n<=1010300?'Skipping shade to include seating would break the rule.':''):'Even the cheaper base is '+fmt(atlas.bands[1].low-n)+'¢ above the cap.';
+ el('next').textContent=b.to===null?'Both additions are included.':fmt(b.to+1-n)+'¢ to '+['base','shade','seating'][depth]+'.';
+ el('range').textContent='Current range · '+fmt(b.from)+(b.to===null?'¢ and up':' to '+fmt(b.to)+'¢')+'. Segments show order only.';
+ el('other').textContent=depth?('At this scope the other offer is '+fmt(b.other-b.low)+'¢ higher and '+(b.other<=n?'also fits.':'exceeds the cap by '+fmt(b.other-n)+'¢.')):'No qualifying row at this cap.';
+ el('audit').textContent='Recompute for this cap with node replay.mjs '+n+'.';
+}
+for(const k of document.querySelectorAll('[data-cap]'))k.onclick=()=>setCap(k.dataset.cap);
+el('more').onclick=()=>setCap(Number(el('cap').value)+1);
+el('less').onclick=()=>setCap(Number(el('cap').value)-1);
+el('save').onclick=()=>{savedCap=Number(el('cap').value);render()};
+el('cap').oninput=render;
+render();
+</script>
+</html>

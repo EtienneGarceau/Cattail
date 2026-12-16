@@ -1,0 +1,6 @@
+*.v5 binary
+*.md text eol=lf
+*.json text eol=lf
+*.mjs text eol=lf
+*.html text eol=lf
+*.template text eol=lf

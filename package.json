@@ -1,0 +1,15 @@
+{
+  "name": "cattail-comparison",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test.mjs && node replay.mjs && node oracle.mjs && node lab.mjs --check"
+  },
+  "dependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/mcp": "0.2.4"
+  }
+}

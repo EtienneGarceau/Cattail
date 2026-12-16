@@ -1,0 +1,53 @@
+{
+  "project": "CT08",
+  "revision": 2,
+  "bands": [
+    {
+      "from": 0,
+      "scope": [],
+      "low": null,
+      "leaders": [],
+      "other": null,
+      "to": 999999
+    },
+    {
+      "from": 1000000,
+      "scope": [
+        "base"
+      ],
+      "low": 1000000,
+      "leaders": [
+        "Alder"
+      ],
+      "other": 1010000,
+      "to": 1094999
+    },
+    {
+      "from": 1095000,
+      "scope": [
+        "base",
+        "shade"
+      ],
+      "low": 1095000,
+      "leaders": [
+        "Birch"
+      ],
+      "other": 1095001,
+      "to": 1095100
+    },
+    {
+      "from": 1095101,
+      "scope": [
+        "base",
+        "shade",
+        "seating"
+      ],
+      "low": 1095101,
+      "leaders": [
+        "Alder"
+      ],
+      "other": 1095300,
+      "to": null
+    }
+  ]
+}
